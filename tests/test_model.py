@@ -4,6 +4,10 @@ from pathlib import Path
 
 import joblib
 
+from src.predict_congestion import (
+    build_input_dataframe,
+    predict_congestion_level,
+)
 from src.train_model import (
     CLASS_LABELS,
     FEATURE_COLUMNS,
@@ -70,3 +74,36 @@ def test_training_and_evaluation_workflow(tmp_path: Path):
     X_test, y_test = split_features_and_target(test_df)
     reloaded_metrics = evaluate_model(loaded_model, X_test, y_test)
     assert reloaded_metrics["accuracy"] == dt_metrics["accuracy"]
+
+
+def test_interactive_prediction_helpers():
+    """Input builder and prediction helper must return valid class and probabilities."""
+    input_df = build_input_dataframe(
+        line="Línea Central",
+        hour=8,
+        day_of_week="Monday",
+        passenger_demand=850,
+        station_occupancy=75.0,
+        incident_count=1,
+        weather_condition="rainy",
+    )
+    assert list(input_df.columns) == FEATURE_COLUMNS
+    assert input_df.iloc[0]["is_weekend"] == 0
+
+    weekend_df = build_input_dataframe(
+        line="Línea Costera",
+        hour=14,
+        day_of_week="Sunday",
+        passenger_demand=250,
+        station_occupancy=25.0,
+        incident_count=0,
+        weather_condition="sunny",
+    )
+    assert weekend_df.iloc[0]["is_weekend"] == 1
+
+    results = train_and_evaluate(save_artifact=False)
+    prediction, probabilities = predict_congestion_level(results["model"], input_df)
+    assert prediction in CLASS_LABELS
+    assert set(probabilities.keys()) == set(CLASS_LABELS)
+    assert abs(sum(probabilities.values()) - 1.0) < 1e-6
+
