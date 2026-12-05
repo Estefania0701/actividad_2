@@ -57,6 +57,14 @@ Ejecutar la aplicación desde la raíz del proyecto:
 
 Ingrese las estaciones de origen y destino cuando el sistema se lo solicite.
 
+Para entrenar y evaluar el modelo supervisado de clasificación de congestión:
+
+    python -m src.train_model
+
+Para ejecutar el predictor interactivo de congestión en consola (permite ingresar observaciones en bucle para probar el modelo en acción):
+
+    python -m src.predict_congestion
+
 De forma opcional, para visualizar y generar el mapa del sistema:
 
     python -m map.nexus_metro_map
@@ -73,7 +81,11 @@ Ejecutar:
 - src/knowledge_base.py: Base de conocimiento y reglas lógicas.
 - src/route_engine.py: Construcción del grafo y algoritmo de búsqueda de rutas.
 - src/main.py: Interfaz de usuario por consola.
-- tests/test_routes.py: Pruebas automatizadas.
+- src/train_model.py: Entrenamiento y evaluación del modelo supervisado de congestión.
+- src/predict_congestion.py: Script interactivo por consola para predecir el nivel de congestión.
+- tests/test_routes.py: Pruebas automatizadas de búsqueda de rutas.
+- tests/test_model.py: Pruebas automatizadas del modelo supervisado.
+- docs/resultados_modelo.md: Documentación de resultados y limitaciones del modelo.
 - assets/nexus_metro_map.png: Mapa del sistema de transporte.
 
 ## Algoritmo
