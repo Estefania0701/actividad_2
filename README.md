@@ -69,6 +69,14 @@ Para ejecutar el predictor interactivo de congestión en consola (permite ingres
 
     python -m actividad_3.src.predict_congestion
 
+Para preparar el dataset sintético de la Actividad 4 (aprendizaje no supervisado):
+
+    python -m actividad_4.src.prepare_clustering_dataset
+
+Para entrenar el modelo de agrupamiento K-Means y generar los clusters (Actividad 4):
+
+    python -m actividad_4.src.train_clustering
+
 De forma opcional, para visualizar y generar el mapa del sistema (Actividad 2):
 
     python -m actividad_2.map.nexus_metro_map
@@ -87,6 +95,10 @@ Para ejecutar únicamente las pruebas de la Actividad 3:
 
     python -m pytest actividad_3/tests -v
 
+Para ejecutar únicamente las pruebas de la Actividad 4:
+
+    python -m pytest actividad_4/tests -v
+
 ## Estructura del proyecto
 
 - actividad_2/map/nexus_metro_map.py: Script para generar y visualizar el mapa (Matplotlib y NumPy).
@@ -103,6 +115,12 @@ Para ejecutar únicamente las pruebas de la Actividad 3:
 - actividad_3/src/train_model.py: Entrenamiento y evaluación del modelo supervisado de congestión.
 - actividad_3/src/predict_congestion.py: Script interactivo por consola para predecir el nivel de congestión.
 - actividad_3/tests/test_model.py: Pruebas automatizadas del modelo supervisado.
+- actividad_4/data/: Datasets sintéticos de agrupamiento (`nexus_metro_clustering_dataset.csv`, `nexus_metro_clustered.csv`).
+- actividad_4/docs/resultados_agrupamiento.md: Documentación del enfoque no supervisado, resultados y limitaciones.
+- actividad_4/models/kmeans_model.joblib: Pipeline entrenado con preprocesamiento y modelo K-Means.
+- actividad_4/src/prepare_clustering_dataset.py: Generación del dataset sintético para agrupamiento.
+- actividad_4/src/train_clustering.py: Entrenamiento, selección de K mediante Silhouette y asignación de grupos.
+- actividad_4/tests/test_clustering.py: Pruebas automatizadas del modelo de agrupamiento.
 
 ## Algoritmo
 
