@@ -1,6 +1,6 @@
 import heapq
 
-from src.knowledge_base import (
+from actividad_2.src.knowledge_base import (
     LINES,
     TRAVEL_TIMES,
     TRANSFER_TIME,

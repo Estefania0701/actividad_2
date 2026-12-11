@@ -1,7 +1,7 @@
 """Synthetic dataset generator for the NEXUS Metro congestion prediction task.
 
 This module generates a 365-day hourly operational dataset across the three
-NEXUS Metro lines defined in ``src.knowledge_base.LINES``, performs a temporal
+NEXUS Metro lines defined in ``actividad_2.src.knowledge_base.LINES``, performs a temporal
 80/20 train/test split, validates data integrity, and exports CSV files to
 ``actividad_3/data/``.
 """
@@ -12,7 +12,7 @@ from typing import Dict, Tuple
 import numpy as np
 import pandas as pd
 
-from src.knowledge_base import LINES
+from actividad_2.src.knowledge_base import LINES
 
 RANDOM_STATE = 42
 SIMULATION_DAYS = 365

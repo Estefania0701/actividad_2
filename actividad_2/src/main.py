@@ -1,9 +1,9 @@
-from src.knowledge_base import (
+from actividad_2.src.knowledge_base import (
     get_all_stations,
     get_transfer_stations
 )
 
-from src.route_engine import find_best_route
+from actividad_2.src.route_engine import find_best_route
 
 
 def display_system_information():

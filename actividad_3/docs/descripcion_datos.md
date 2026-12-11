@@ -8,7 +8,7 @@ Este dataset tiene como objetivo servir como base de entrenamiento y evaluación
 
 Los datos no provienen de mediciones reales ni de sistemas en producción; fueron generados de forma **100 % sintética** mediante el script [`actividad_3/src/generate_dataset.py`](../src/generate_dataset.py) con una semilla fija (`random_state=42`) para garantizar reproducibilidad.
 
-La simulación modela 365 días calendario consecutivos (`2025-01-01` a `2025-12-31`), con una observación por hora (`0` a `23`) para cada una de las tres líneas definidas en [`src/knowledge_base.py`](../../src/knowledge_base.py):
+La simulación modela 365 días calendario consecutivos (`2025-01-01` a `2025-12-31`), con una observación por hora (`0` a `23`) para cada una de las tres líneas definidas en [`actividad_2/src/knowledge_base.py`](../../actividad_2/src/knowledge_base.py):
 
 - `Línea Central`
 - `Línea Costera`

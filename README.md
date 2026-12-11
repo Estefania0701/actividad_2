@@ -1,4 +1,4 @@
-# Actividad 2 - NEXUS Metro - Buscador Inteligente de Rutas
+# NEXUS Metro - Inteligencia Artificial
 
 ## Estefanía Aguas Sánchez - Inteligencia Artificial - Ingeniería en Ciencia de Datos
 
@@ -10,7 +10,7 @@ Este proyecto implementa un buscador inteligente de rutas utilizando una base de
 
 El sistema encuentra la ruta con el menor tiempo estimado de viaje, considerando las conexiones entre estaciones y el costo de tiempo asociado a los transbordos.
 
-Adicionalmente, a modo de aprendizaje personal, el proyecto incluye un script (`map/nexus_metro_map.py`) para la generación de la imagen con el mapa del sistema de transporte, usando **Matplotlib** y **NumPy**, que queda almacenada en `assets/nexus_metro_map.png` . Cabe resaltar que este componente no hace parte del funcionamiento del algoritmo de búsqueda y fue desarrollado únicamente para ayudar en la comprensión del sistema de transporte a partir de su representación visual.
+Adicionalmente, a modo de aprendizaje personal, el proyecto incluye un script (`actividad_2/map/nexus_metro_map.py`) para la generación de la imagen con el mapa del sistema de transporte, usando **Matplotlib** y **NumPy**, que queda almacenada en `actividad_2/assets/nexus_metro_map.png` . Cabe resaltar que este componente no hace parte del funcionamiento del algoritmo de búsqueda y fue desarrollado únicamente para ayudar en la comprensión del sistema de transporte a partir de su representación visual.
 
 ## Características
 
@@ -51,9 +51,9 @@ Instalar dependencias:
 
 ## Ejecución
 
-Ejecutar la aplicación desde la raíz del proyecto:
+Ejecutar la aplicación del buscador inteligente de rutas (Actividad 2) desde la raíz del proyecto:
 
-    python -m src.main
+    python -m actividad_2.src.main
 
 Ingrese las estaciones de origen y destino cuando el sistema se lo solicite.
 
@@ -69,9 +69,9 @@ Para ejecutar el predictor interactivo de congestión en consola (permite ingres
 
     python -m actividad_3.src.predict_congestion
 
-De forma opcional, para visualizar y generar el mapa del sistema:
+De forma opcional, para visualizar y generar el mapa del sistema (Actividad 2):
 
-    python -m map.nexus_metro_map
+    python -m actividad_2.map.nexus_metro_map
 
 ## Ejecución de pruebas
 
@@ -79,18 +79,22 @@ Ejecutar todas las pruebas desde la raíz del proyecto:
 
     python -m pytest -v
 
+Para ejecutar únicamente las pruebas de la Actividad 2:
+
+    python -m pytest actividad_2/tests -v
+
 Para ejecutar únicamente las pruebas de la Actividad 3:
 
     python -m pytest actividad_3/tests -v
 
 ## Estructura del proyecto
 
-- map/nexus_metro_map.py: Script para generar y visualizar el mapa (Matplotlib y NumPy).
-- src/knowledge_base.py: Base de conocimiento y reglas lógicas.
-- src/route_engine.py: Construcción del grafo y algoritmo de búsqueda de rutas.
-- src/main.py: Interfaz de usuario por consola.
-- tests/test_routes.py: Pruebas automatizadas de búsqueda de rutas.
-- assets/nexus_metro_map.png: Mapa del sistema de transporte.
+- actividad_2/map/nexus_metro_map.py: Script para generar y visualizar el mapa (Matplotlib y NumPy).
+- actividad_2/src/knowledge_base.py: Base de conocimiento y reglas lógicas.
+- actividad_2/src/route_engine.py: Construcción del grafo y algoritmo de búsqueda de rutas.
+- actividad_2/src/main.py: Interfaz de usuario por consola.
+- actividad_2/tests/test_routes.py: Pruebas automatizadas de búsqueda de rutas.
+- actividad_2/assets/nexus_metro_map.png: Mapa del sistema de transporte.
 - actividad_3/data/: Datasets sintéticos de congestión (`nexus_metro_dataset.csv`, `nexus_metro_train.csv`, `nexus_metro_test.csv`).
 - actividad_3/docs/descripcion_datos.md: Descripción del dataset sintético y reglas de simulación.
 - actividad_3/docs/resultados_modelo.md: Documentación de resultados y limitaciones del modelo supervisado.
