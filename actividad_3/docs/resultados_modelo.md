@@ -71,7 +71,7 @@ También se excluyó la fecha de las variables utilizadas para predecir y se evi
 
 ## 4. Proceso de entrenamiento y evaluación
 
-La implementación del modelo se encuentra en [`src/train_model.py`](../src/train_model.py).
+La implementación del modelo se encuentra en [`actividad_3/src/train_model.py`](../src/train_model.py).
 
 Para evaluar su funcionamiento, el conjunto de datos se dividió en dos partes:
 
@@ -92,7 +92,7 @@ El proceso se desarrolló de la siguiente manera:
 3. Se entrenó el árbol de decisión utilizando los datos de entrenamiento.
 4. Se realizaron predicciones sobre los datos de prueba.
 5. Se compararon las predicciones con los resultados esperados para calcular las métricas de evaluación.
-6. Se guardó el modelo entrenado en `models/decision_tree_model.joblib`, para poder reutilizarlo posteriormente.
+6. Se guardó el modelo entrenado en `actividad_3/models/decision_tree_model.joblib`, para poder reutilizarlo posteriormente.
 
 Para que los resultados puedan reproducirse, se configuró una semilla fija (`random_state=42`). Además, se limitaron las decisiones que puede realizar el árbol, evitando que se vuelva demasiado complejo y aprenda detalles específicos de los datos de entrenamiento que no necesariamente se repiten en otros registros.
 

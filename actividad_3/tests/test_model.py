@@ -4,11 +4,11 @@ from pathlib import Path
 
 import joblib
 
-from src.predict_congestion import (
+from actividad_3.src.predict_congestion import (
     build_input_dataframe,
     predict_congestion_level,
 )
-from src.train_model import (
+from actividad_3.src.train_model import (
     CLASS_LABELS,
     FEATURE_COLUMNS,
     TARGET_COLUMN,

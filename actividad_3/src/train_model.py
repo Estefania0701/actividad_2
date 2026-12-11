@@ -27,9 +27,10 @@ from sklearn.tree import DecisionTreeClassifier
 
 RANDOM_STATE = 42
 
-TRAIN_DATA_PATH = Path("data/nexus_metro_train.csv")
-TEST_DATA_PATH = Path("data/nexus_metro_test.csv")
-MODEL_OUTPUT_PATH = Path("models/decision_tree_model.joblib")
+ACTIVITY_ROOT = Path(__file__).resolve().parent.parent
+TRAIN_DATA_PATH = ACTIVITY_ROOT / "data" / "nexus_metro_train.csv"
+TEST_DATA_PATH = ACTIVITY_ROOT / "data" / "nexus_metro_test.csv"
+MODEL_OUTPUT_PATH = ACTIVITY_ROOT / "models" / "decision_tree_model.joblib"
 
 CATEGORICAL_FEATURES = ["line", "day_of_week", "weather_condition"]
 NUMERIC_FEATURES = [
@@ -260,7 +261,7 @@ def train_and_evaluate(
 
 
 def main() -> None:
-    """Entry point for CLI execution via `python -m src.train_model`."""
+    """Entry point for CLI execution via `python -m actividad_3.src.train_model`."""
     results = train_and_evaluate()
     print_evaluation_results(
         train_rows=results["train_rows"],

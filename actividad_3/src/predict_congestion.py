@@ -11,7 +11,7 @@ from typing import Any, Dict, Sequence, Tuple
 import joblib
 import pandas as pd
 
-from src.train_model import FEATURE_COLUMNS, MODEL_OUTPUT_PATH
+from actividad_3.src.train_model import FEATURE_COLUMNS, MODEL_OUTPUT_PATH
 
 VALID_LINES = ("Línea Central", "Línea Costera", "Línea Universitaria")
 VALID_DAYS = (
@@ -32,7 +32,7 @@ def load_trained_model(model_path: Path = MODEL_OUTPUT_PATH) -> Any:
     if not model_path.exists():
         raise FileNotFoundError(
             f"No se encontró el modelo entrenado en '{model_path}'. "
-            "Ejecute primero: python -m src.train_model"
+            "Ejecute primero: python -m actividad_3.src.train_model"
         )
     return joblib.load(model_path)
 

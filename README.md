@@ -35,7 +35,7 @@ Clonar el repositorio:
 
 Ingresar al directorio del proyecto:
 
-    cd actividad_2
+    cd inteligencia_artificial
 
 Crear un entorno virtual:
 
@@ -57,13 +57,17 @@ Ejecutar la aplicación desde la raíz del proyecto:
 
 Ingrese las estaciones de origen y destino cuando el sistema se lo solicite.
 
-Para entrenar y evaluar el modelo supervisado de clasificación de congestión:
+Para generar el dataset sintético de la Actividad 3 (aprendizaje supervisado):
 
-    python -m src.train_model
+    python -m actividad_3.src.generate_dataset
+
+Para entrenar y evaluar el modelo supervisado de clasificación de congestión (Actividad 3):
+
+    python -m actividad_3.src.train_model
 
 Para ejecutar el predictor interactivo de congestión en consola (permite ingresar observaciones en bucle para probar el modelo en acción):
 
-    python -m src.predict_congestion
+    python -m actividad_3.src.predict_congestion
 
 De forma opcional, para visualizar y generar el mapa del sistema:
 
@@ -71,9 +75,13 @@ De forma opcional, para visualizar y generar el mapa del sistema:
 
 ## Ejecución de pruebas
 
-Ejecutar:
+Ejecutar todas las pruebas desde la raíz del proyecto:
 
     python -m pytest -v
+
+Para ejecutar únicamente las pruebas de la Actividad 3:
+
+    python -m pytest actividad_3/tests -v
 
 ## Estructura del proyecto
 
@@ -81,12 +89,16 @@ Ejecutar:
 - src/knowledge_base.py: Base de conocimiento y reglas lógicas.
 - src/route_engine.py: Construcción del grafo y algoritmo de búsqueda de rutas.
 - src/main.py: Interfaz de usuario por consola.
-- src/train_model.py: Entrenamiento y evaluación del modelo supervisado de congestión.
-- src/predict_congestion.py: Script interactivo por consola para predecir el nivel de congestión.
 - tests/test_routes.py: Pruebas automatizadas de búsqueda de rutas.
-- tests/test_model.py: Pruebas automatizadas del modelo supervisado.
-- docs/resultados_modelo.md: Documentación de resultados y limitaciones del modelo.
 - assets/nexus_metro_map.png: Mapa del sistema de transporte.
+- actividad_3/data/: Datasets sintéticos de congestión (`nexus_metro_dataset.csv`, `nexus_metro_train.csv`, `nexus_metro_test.csv`).
+- actividad_3/docs/descripcion_datos.md: Descripción del dataset sintético y reglas de simulación.
+- actividad_3/docs/resultados_modelo.md: Documentación de resultados y limitaciones del modelo supervisado.
+- actividad_3/models/decision_tree_model.joblib: Modelo de árbol de decisión entrenado.
+- actividad_3/src/generate_dataset.py: Generación del dataset sintético de congestión.
+- actividad_3/src/train_model.py: Entrenamiento y evaluación del modelo supervisado de congestión.
+- actividad_3/src/predict_congestion.py: Script interactivo por consola para predecir el nivel de congestión.
+- actividad_3/tests/test_model.py: Pruebas automatizadas del modelo supervisado.
 
 ## Algoritmo
 

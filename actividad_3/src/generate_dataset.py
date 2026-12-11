@@ -3,7 +3,7 @@
 This module generates a 365-day hourly operational dataset across the three
 NEXUS Metro lines defined in ``src.knowledge_base.LINES``, performs a temporal
 80/20 train/test split, validates data integrity, and exports CSV files to
-``data/``.
+``actividad_3/data/``.
 """
 
 from pathlib import Path
@@ -372,8 +372,8 @@ def print_summary(
 
 def main() -> None:
     """Run dataset generation, temporal splitting, validation, and export."""
-    project_root = Path(__file__).resolve().parent.parent
-    output_dir = project_root / "data"
+    activity_root = Path(__file__).resolve().parent.parent
+    output_dir = activity_root / "data"
 
     full_df = generate_nexus_metro_dataset(random_state=RANDOM_STATE)
     train_df, test_df = split_dataset_temporally(full_df, train_days=TRAIN_DAYS)

@@ -6,9 +6,9 @@ Este dataset tiene como objetivo servir como base de entrenamiento y evaluación
 
 ## 2. Origen sintético
 
-Los datos no provienen de mediciones reales ni de sistemas en producción; fueron generados de forma **100 % sintética** mediante el script [`src/generate_dataset.py`](../src/generate_dataset.py) con una semilla fija (`random_state=42`) para garantizar reproducibilidad.
+Los datos no provienen de mediciones reales ni de sistemas en producción; fueron generados de forma **100 % sintética** mediante el script [`actividad_3/src/generate_dataset.py`](../src/generate_dataset.py) con una semilla fija (`random_state=42`) para garantizar reproducibilidad.
 
-La simulación modela 365 días calendario consecutivos (`2025-01-01` a `2025-12-31`), con una observación por hora (`0` a `23`) para cada una de las tres líneas definidas en [`src/knowledge_base.py`](../src/knowledge_base.py):
+La simulación modela 365 días calendario consecutivos (`2025-01-01` a `2025-12-31`), con una observación por hora (`0` a `23`) para cada una de las tres líneas definidas en [`src/knowledge_base.py`](../../src/knowledge_base.py):
 
 - `Línea Central`
 - `Línea Costera`
@@ -71,8 +71,8 @@ Para evitar registros puramente aleatorios e independientes, la simulación inco
 
 El dataset completo se divide cronológicamente en proporción **80 % entrenamiento / 20 % prueba**:
 
-- **Entrenamiento (`data/nexus_metro_train.csv`)**: primeros **292 días** (`2025-01-01` a `2025-10-19`), equivalentes a **21.024 registros**.
-- **Prueba (`data/nexus_metro_test.csv`)**: últimos **73 días** (`2025-10-20` a `2025-12-31`), equivalentes a **5.256 registros**.
+- **Entrenamiento (`actividad_3/data/nexus_metro_train.csv`)**: primeros **292 días** (`2025-01-01` a `2025-10-19`), equivalentes a **21.024 registros**.
+- **Prueba (`actividad_3/data/nexus_metro_test.csv`)**: últimos **73 días** (`2025-10-20` a `2025-12-31`), equivalentes a **5.256 registros**.
 
 No existen fechas compartidas entre ambos conjuntos, las tres líneas y las tres categorías de congestión están representadas en ambas particiones, y no se aplica balanceo artificial de clases.
 
